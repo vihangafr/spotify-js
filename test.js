@@ -1,0 +1,21 @@
+const s = require('./index');
+(async () => {
+  console.log(s.parse('https://open.spotify.com/intl-de/track/4cOdK2wGLETKBW3PvgPWqT?si=x'), s.parse('spotify:album:4m2880jivSbbyEGAKfITCa'));
+  const t = await s.details('https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT');
+  console.log('track:', t.title, '|', t.artists.map(a => a.name), '|', t.releaseDate, t.duration, 'preview', !!t.preview, 'cover', t.cover);
+  const a = await s.details('album/4m2880jivSbbyEGAKfITCa');
+  console.log('album:', a.title, a.subtitle, a.trackCount, a.tracks[0].title, a.cover);
+  const p = await s.details('playlist/37i9dQZF1DXcBWIGoYBM5M');
+  console.log('playlist:', p.title, p.trackCount, p.tracks[0].title);
+  const ar = await s.details('artist/4tZwfgrHOc3mvqYlEYSvVi');
+  console.log('artist:', ar.title, ar.tracks.length);
+  console.log('oembed:', (await s.oembed('track/4cOdK2wGLETKBW3PvgPWqT')).title);
+  const r = await s.search('daft punk get lucky', { limit: 3 });
+  console.log('search:', r.map(x => `${x.artists} - ${x.title} (${x.duration})`));
+  console.log('search album:', (await s.search('random access memories', { type: 'album', limit: 2 })).map(x => x.title));
+  await s.details('track/ZZZZZZZZZZZZZZZZZZZZZZ').catch(e => console.log('bad id ->', e.message));
+  await s.details('hello').catch(e => console.log('bad link ->', e.message));
+  console.log('preview:', await s.preview('track/4cOdK2wGLETKBW3PvgPWqT', { dir: '/tmp/sp/out' }));
+  const d = await s.download('https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT', { dir: '/tmp/sp/out', format: 'mp3' });
+  console.log('download:', d.file, JSON.stringify(d.matched), 'tagged', d.tagged, 'cover', d.cover);
+})().catch(e => { console.error('FAIL', e.name, e.code, e.message); process.exit(1); });

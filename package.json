@@ -1,0 +1,41 @@
+{
+  "name": "@vihangayt_npm/spotify.js",
+  "version": "1.2.0",
+  "description": "Spotify scraper with no API key, cookie or proxy: details for tracks/albums/playlists/artists, catalog search, 30s previews, and tagged mp3/m4a downloads via a third-party converter",
+  "main": "index.js",
+  "bin": {
+    "spotifyjs": "cli.js"
+  },
+  "files": [
+    "index.js",
+    "cli.js",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "spotify",
+    "scraper",
+    "downloader",
+    "music",
+    "mp3",
+    "playlist",
+    "album"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vihangafr/spotify-js.git"
+  },
+  "homepage": "https://github.com/vihangafr/spotify-js#readme",
+  "bugs": {
+    "url": "https://github.com/vihangafr/spotify-js/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "undici": "^6.0.0"
+  }
+}
